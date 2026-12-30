@@ -30,3 +30,7 @@ npm test
 ```
 
 API: [docs/API.md](docs/API.md) · Development: [DEVELOPMENT.md](DEVELOPMENT.md) · Server: [deploy/README.md](deploy/README.md)
+
+## License
+
+The source code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share it for noncommercial purposes, as long as you pass on the license and the copyright notice. Commercial use needs our permission.

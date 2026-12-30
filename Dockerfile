@@ -4,7 +4,7 @@ FROM node:26-alpine
 ENV NODE_ENV=production PORT=8080 HOST=0.0.0.0 GAME_CORE_DATA=/data
 WORKDIR /app
 
-COPY package.json ./
+COPY package.json LICENSE ./
 COPY src ./src
 # a new volume takes over this owner
 RUN mkdir /data && chown node:node /data
