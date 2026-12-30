@@ -1,0 +1,35 @@
+# game-core on the server. Lives in /opt/highgroup-at/game-core next to update.sh.
+# GAME_CORE_TAG pins a version; default follows the newest release.
+name: game-core
+
+services:
+  game-core:
+    image: ${GAME_CORE_IMAGE:-ghcr.io/highgroup-at/game-core:${GAME_CORE_TAG:-latest}}
+    container_name: game-core
+    restart: unless-stopped
+    # no host port: only the reverse proxy and the games in the network "highgroup" reach game-core:8080
+    volumes:
+      - data:/data         # the database, keep this volume
+    cpus: "0.5"
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 50
+    cpu_shares: 512        # under load other containers (default 1024) get priority
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    networks: [highgroup]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  data:
+
+networks:
+  highgroup:
+    name: highgroup
+    external: true         # shared with the reverse proxy and the games

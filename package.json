@@ -1,0 +1,12 @@
+{
+  "name": "game-core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Accounts, saves, profiles and statistics for the HighGroup games",
+  "type": "module",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=26" }
+}
